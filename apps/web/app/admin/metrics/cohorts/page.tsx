@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdminNav } from "../../../../components/admin/admin-nav";
+import { SkipTarget } from "../../../../components/skip-target";
 import { requireAdminSession } from "../../../../lib/auth";
 import {
   buildCohortReport,
@@ -67,6 +68,7 @@ export default async function AdminCohortsPage({
   return (
     <main>
       <AdminNav sessionEmail={session.email} />
+      <SkipTarget />
       <section style={{ padding: "24px", display: "grid", gap: "20px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
           <div>

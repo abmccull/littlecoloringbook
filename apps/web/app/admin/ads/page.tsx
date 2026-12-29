@@ -1,5 +1,6 @@
 import { getAdSpendBreakdownInWindow, listAdSpendEntries } from "@littlecolorbook/db";
 import { AdminNav } from "../../../components/admin/admin-nav";
+import { SkipTarget } from "../../../components/skip-target";
 import { AdSpendForm } from "../../../components/admin/ad-spend-form";
 import { requireAdminSession } from "../../../lib/auth";
 
@@ -20,6 +21,7 @@ export default async function AdSpendPage() {
   return (
     <main>
       <AdminNav sessionEmail={session.email} />
+      <SkipTarget />
       <section style={{ padding: "24px", display: "grid", gap: "20px", maxWidth: "920px", margin: "0 auto" }}>
         <h1>Ad spend</h1>
         <p className="muted">

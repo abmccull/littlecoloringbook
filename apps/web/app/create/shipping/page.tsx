@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createPortalAccessForOrder, getOrderPortalSummaryByOrderId } from "@littlecolorbook/db";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { ShippingCheckoutForm } from "../../../components/shipping-checkout-form";
 import { TrackBuyerJourneyStage } from "../../../components/track-buyer-journey-stage";
 
@@ -40,6 +41,7 @@ export default async function CreateShippingPage({
           {returnLabel}
         </Link>
       </header>
+      <SkipTarget />
       <ShippingCheckoutForm
         currentOrderTotalCents={isPaidUpgrade ? summary?.order.totalCents : undefined}
         initialAddress={summary?.shippingAddress ?? null}

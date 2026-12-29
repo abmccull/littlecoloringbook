@@ -24,7 +24,7 @@ export default async function SamplePrintPage({ params }: SamplePrintPageProps) 
   const printImageHref = `/api/orders/portal/${token}/generated-page`;
 
   return (
-    <main className="sample-print-main">
+    <main className="sample-print-main" id="main-content" tabIndex={-1}>
       <section className="sample-print-shell">
         <div className="sample-print-toolbar">
           <div className="stack-tight">

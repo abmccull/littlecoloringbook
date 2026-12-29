@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getOrderPortalSummaryByOrderId } from "@littlecolorbook/db";
 import { BrandLogo } from "../../components/brand-logo";
+import { SkipTarget } from "../../components/skip-target";
 import { CreateOrderForm } from "../../components/create-order-form";
 import { TrackBuyerJourneyStage } from "../../components/track-buyer-journey-stage";
 import { TrackPageEvent } from "../../components/track-page-event";
@@ -36,6 +37,7 @@ export default async function CreatePage({
           Free sample
         </Link>
       </header>
+      <SkipTarget />
 
       <section className="builder-layout">
         <CreateOrderForm

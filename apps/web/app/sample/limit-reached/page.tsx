@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 
 type LimitReachedPageProps = {
   searchParams: Promise<{
@@ -57,6 +58,7 @@ export default async function SampleLimitReachedPage({ searchParams }: LimitReac
           Home
         </Link>
       </header>
+      <SkipTarget />
 
       <section className="sample-frame">
         <span className="pill pill-sun">Free sample policy</span>

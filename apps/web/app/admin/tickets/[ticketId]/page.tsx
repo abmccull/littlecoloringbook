@@ -23,7 +23,7 @@ export default async function AdminTicketDetailPage({
   const { ticket, messages } = detail;
 
   return (
-    <main className="admin-main" style={{ padding: "24px" }}>
+    <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
       <p>
         <Link href="/admin/tickets">← inbox</Link>
       </p>

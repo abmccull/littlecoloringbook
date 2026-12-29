@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getOrderPortalSummaryByOrderId } from "@littlecolorbook/db";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { UploadsStep } from "../../../components/uploads-step";
 
 export default async function CreateUploadsPage({
@@ -31,6 +32,7 @@ export default async function CreateUploadsPage({
           Builder
         </Link>
       </header>
+      <SkipTarget />
       <UploadsStep
         deliveryMode={params.deliveryMode}
         orderId={params.orderId}

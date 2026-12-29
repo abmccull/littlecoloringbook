@@ -51,7 +51,7 @@ export default async function PromptEvalPage({ searchParams }: { searchParams: S
 
   if (!activeRunId) {
     return (
-      <main className="admin-main" style={{ padding: "24px" }}>
+      <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
         <h1>Prompt eval</h1>
         <p className="muted">
           No eval runs found. Run{" "}
@@ -122,7 +122,7 @@ export default async function PromptEvalPage({ searchParams }: { searchParams: S
   const totalSamples = summary.reduce((acc, v) => acc + v.total, 0);
 
   return (
-    <main className="admin-main" style={{ padding: "24px" }}>
+    <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
       <h1 style={{ marginBottom: "8px" }}>Prompt eval</h1>
       <p className="muted" style={{ marginTop: 0 }}>
         Side-by-side scoring for prompt × model combos. Score each cell 1–5 overall + optional

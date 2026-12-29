@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function SignUpPlaceholderPage() {
   return (
-    <main className="form-shell">
+    <main className="form-shell" id="main-content" tabIndex={-1}>
       <div className="form-card">
         <span className="pill">Sign up</span>
         <h1>Sign-up is handled post-checkout.</h1>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getOrderPortalSummary } from "@littlecolorbook/db";
 import type { OrderStatus } from "@littlecolorbook/db";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { SampleProcessingClient } from "../../../components/sample-processing-client";
 import { SampleUploadFlow } from "../../../components/sample-upload-flow";
 import { TrackBuyerJourneyStage } from "../../../components/track-buyer-journey-stage";
@@ -59,6 +60,7 @@ export default async function SampleProcessingPage({ searchParams }: SampleProce
             Sample
           </Link>
         </header>
+        <SkipTarget />
         <section className="sample-frame">
           <span className="pill pill-sun">Free sample</span>
           <h1>Start your free page first, then upload the photo here.</h1>
@@ -84,6 +86,7 @@ export default async function SampleProcessingPage({ searchParams }: SampleProce
             Start again
           </Link>
         </header>
+        <SkipTarget />
         <section className="sample-frame">
           <span className="pill pill-coral">Sample not found</span>
           <h1>We couldn't find that sample link.</h1>
@@ -148,6 +151,7 @@ export default async function SampleProcessingPage({ searchParams }: SampleProce
           Home
         </Link>
       </header>
+      <SkipTarget />
       <TrackPageEvent
         eventName="sample_processing_viewed"
         eventProperties={{

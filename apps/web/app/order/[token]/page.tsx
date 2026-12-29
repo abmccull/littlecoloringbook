@@ -6,6 +6,7 @@ import { getOfferByCode } from "@littlecolorbook/shared";
 import { getIntegrationStatus } from "@littlecolorbook/shared/env";
 import { objectExists } from "@littlecolorbook/shared/storage";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { PortalPageIssuesPanel } from "../../../components/portal-page-issues-panel";
 import { TrackPageEvent } from "../../../components/track-page-event";
 import { TrackedAnchor } from "../../../components/tracked-anchor";
@@ -484,6 +485,7 @@ export default async function OrderPortalPage({ params }: { params: Promise<{ to
           Home
         </Link>
       </header>
+      <SkipTarget />
       <TrackPageEvent
         eventName="order_portal_viewed"
         eventProperties={{

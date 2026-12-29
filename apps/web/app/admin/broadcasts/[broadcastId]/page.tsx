@@ -20,7 +20,7 @@ export default async function AdminBroadcastDetailPage({
   const payload = broadcast.payload as Record<string, unknown> | null;
 
   return (
-    <main className="admin-main" style={{ padding: "24px" }}>
+    <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
       <p>
         <Link href="/admin/broadcasts">← back to broadcasts</Link>
       </p>

@@ -90,6 +90,11 @@ try {
   const home = await getText("/");
   assert(home.includes("See My Free Coloring Page"), "Homepage CTA copy is missing.");
   assert(home.includes("Skip to content"), "Homepage skip link is missing.");
+  assert(home.includes('id="main-content"'), "Homepage skip target is missing.");
+  assert(
+    home.indexOf("Skip to content") < home.indexOf('id="main-content"'),
+    "Homepage skip target should follow the skip link.",
+  );
   assert(home.includes("24.99"), "Homepage is missing the catalog PDF starting price.");
 
   const sample = await getText("/sample");

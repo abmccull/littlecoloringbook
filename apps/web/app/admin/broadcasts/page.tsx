@@ -18,7 +18,7 @@ export default async function AdminBroadcastsPage() {
   const broadcasts = await listRecentBroadcasts(50);
 
   return (
-    <main className="admin-main" style={{ padding: "24px" }}>
+    <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
       <h1>Scheduled broadcasts</h1>
       <p className="muted">
         Newsletter curator drafts land here 24h before their scheduled send. Approve within that window or cancel if
