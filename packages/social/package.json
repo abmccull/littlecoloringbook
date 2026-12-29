@@ -7,10 +7,10 @@
     "@littlecolorbook/db": "file:../db",
     "@littlecolorbook/meta": "file:../meta",
     "@littlecolorbook/shared": "file:../shared",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.7"
   },
   "exports": {
     ".": "./src/index.ts"

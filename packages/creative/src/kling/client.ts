@@ -165,8 +165,7 @@ export class KlingClient {
     const timeout = opts?.timeoutMs ?? 600_000;
     const start = Date.now();
 
-    // eslint-disable-next-line no-constant-condition
-    while (true) {
+    while (Date.now() - start <= timeout) {
       const result = await this.pollStatus(taskId, kind);
       if (result.status === "succeed") return result;
       if (result.status === "failed") {
@@ -177,16 +176,15 @@ export class KlingClient {
           result,
         );
       }
-      if (Date.now() - start > timeout) {
-        throw new KlingApiError(
-          `Kling task ${taskId} did not complete within ${timeout}ms`,
-          0,
-          0,
-          result,
-        );
-      }
       await sleep(interval);
     }
+
+    throw new KlingApiError(
+      `Kling task ${taskId} did not complete within ${timeout}ms`,
+      0,
+      0,
+      null,
+    );
   }
 
   // ── Serialization helpers ────────────────────────────────────────────

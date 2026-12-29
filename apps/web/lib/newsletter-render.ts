@@ -99,13 +99,6 @@ export async function renderThursdayGallery(input: {
   const subject = "New pages. Tell us what to color next.";
   const preheader = `${usable.length} favorites from this week + one prompt for tonight.`;
 
-  const cells = usable
-    .map(
-      (url) =>
-        `<td style="width:33.3%;padding:4px;"><img src="${url}" alt="Recent coloring page" style="width:100%;border-radius:8px;display:block;"/></td>`,
-    )
-    .join("");
-
   const rows: string[] = [];
   for (let i = 0; i < usable.length; i += 3) {
     const slice = usable.slice(i, i + 3);

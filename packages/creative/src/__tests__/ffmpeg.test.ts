@@ -3,9 +3,21 @@
  *
  * The heavy ffmpeg operations are tested via fully-mocked fluent-ffmpeg so no
  * real binary is needed. splitToSubtitles and getFfmpegPath are pure-logic tests.
+ *
+ * The fluent-ffmpeg mock factory is hoisted, so the real fs writer is loaded
+ * with vi.hoisted + process.getBuiltinModule.
  */
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
+
+const { writeFakeOutput } = vi.hoisted(() => {
+  const fs = process.getBuiltinModule("node:fs");
+  return {
+    writeFakeOutput: (outputPath: string) => {
+      fs.writeFileSync(outputPath, Buffer.from("FAKEVIDEO"));
+    },
+  };
+});
 
 // ─── Mock @ffmpeg-installer/ffmpeg ────────────────────────────────────────────
 // Must come before the module under test is imported.
@@ -15,8 +27,6 @@ vi.mock("@ffmpeg-installer/ffmpeg", () => ({
 }));
 
 // ─── Mock fluent-ffmpeg ───────────────────────────────────────────────────────
-// vi.mock factories are hoisted by Vitest, so we CANNOT reference module-scope
-// variables inside the factory. Instead we build fresh objects each call.
 
 vi.mock("fluent-ffmpeg", () => {
   function makeFfmpegInstance() {
@@ -32,11 +42,9 @@ vi.mock("fluent-ffmpeg", () => {
       return self;
     });
 
-    // save() writes a fake file so readFileSync can return something
     self.save = vi.fn().mockImplementation((outputPath: string) => {
       try {
-        const { writeFileSync } = require("node:fs") as typeof import("node:fs");
-        writeFileSync(outputPath, Buffer.from("FAKEVIDEO"));
+        writeFakeOutput(outputPath);
       } catch {
         // ignore in mocked env
       }
@@ -58,20 +66,6 @@ vi.mock("fluent-ffmpeg", () => {
   };
 
   return { default: ffmpegFn };
-});
-
-// ─── Mock node:fs ─────────────────────────────────────────────────────────────
-// writeFileSync / readFileSync / existsSync / unlinkSync are no-ops in tests.
-
-vi.mock("node:fs", async (importOriginal) => {
-  const real = await importOriginal<typeof import("node:fs")>();
-  return {
-    ...real,
-    writeFileSync: vi.fn(),
-    readFileSync: vi.fn().mockReturnValue(Buffer.from("FAKEVIDEO")),
-    existsSync: vi.fn().mockReturnValue(false),
-    unlinkSync: vi.fn(),
-  };
 });
 
 // ─── Imports (after mocks) ────────────────────────────────────────────────────

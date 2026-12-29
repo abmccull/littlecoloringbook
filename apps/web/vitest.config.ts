@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: false,
-    include: ["apps/web/lib/__tests__/**/*.test.ts"],
+    include: ["lib/__tests__/**/*.test.ts"],
   },
 });

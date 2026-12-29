@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDownloadAssetForOrder,
-  getOrderPortalSummaryByOrderId,
   getOrderPortalSummary,
   isDatabaseConfigured,
 } from "@littlecolorbook/db";

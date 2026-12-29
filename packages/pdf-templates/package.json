@@ -5,7 +5,11 @@
   "type": "module",
   "dependencies": {
     "@littlecolorbook/shared": "file:../shared",
-    "@react-pdf/renderer": "^4.3.0"
+    "@react-pdf/renderer": "^4.9.2"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/__tests__/smoke.test.ts"
   },
   "exports": {
     ".": "./src/index.ts",

@@ -546,7 +546,8 @@ export function getAppUrlEnv(): AppUrlEnv {
   const canonicalHost = parsed.APP_URL_CANONICAL_HOST?.trim() || null;
 
   if (process.env.NODE_ENV === "production") {
-    if (parsedUrl.protocol !== "https:") {
+    const isLoopbackHost = parsedUrl.hostname === "127.0.0.1" || parsedUrl.hostname === "localhost";
+    if (parsedUrl.protocol !== "https:" && !isLoopbackHost) {
       throw new Error(
         `APP_URL must use https:// in production (got ${parsedUrl.protocol}//). Update the APP_URL environment variable.`,
       );

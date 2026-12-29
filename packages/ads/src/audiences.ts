@@ -19,12 +19,10 @@ export type CreateLookalikeAudienceInput = {
   ratio?: number;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export async function createCustomAudience(_input: CreateCustomAudienceInput): Promise<never> {
   throw new Error("not yet implemented — Phase 2+");
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export async function createLookalikeAudience(_input: CreateLookalikeAudienceInput): Promise<never> {
   throw new Error("not yet implemented — Phase 2+");
 }

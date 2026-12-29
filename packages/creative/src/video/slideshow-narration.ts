@@ -23,7 +23,6 @@ import {
   crossfadeSequence,
   overlayAudio,
   probeDuration,
-  splitToSubtitles,
 } from "./ffmpeg";
 import type { ProduceCreativeOptions } from "../orchestrator";
 

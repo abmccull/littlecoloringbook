@@ -12,7 +12,6 @@ import {
 import {
   formatMoney,
   formatRoas,
-  formatPct,
   formatDateTime,
   dateNDaysAgo,
   today,

@@ -48,7 +48,7 @@ function removeFiles(...files: string[]): void {
 }
 
 /** Run an ffmpeg command and resolve with the output path, or reject on error. */
-function runFfmpeg(cmd: ffmpeg.FfmpegCommand, outputPath: string): Promise<void> {
+function _runFfmpeg(cmd: ffmpeg.FfmpegCommand, outputPath: string): Promise<void> {
   return new Promise((resolve, reject) => {
     cmd
       .on("error", (err: Error) => reject(err))

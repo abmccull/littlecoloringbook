@@ -6,6 +6,13 @@
   "dependencies": {
     "@littlecolorbook/shared": "file:../shared"
   },
+  "devDependencies": {
+    "vitest": "^3.2.7"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
   "exports": {
     ".": "./src/index.ts"
   }

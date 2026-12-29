@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createOrderDraft, isDatabaseConfigured } from "@littlecolorbook/db";
-import { defaultOffer, getOfferByCode } from "@littlecolorbook/shared";
+import { defaultOffer, findOfferByCode } from "@littlecolorbook/shared";
 import { readAttributionSnapshot } from "../../../lib/attribution-cookies";
 
 const createOrderSchema = z.object({
@@ -76,7 +76,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "DATABASE_URL is not configured." }, { status: 503 });
   }
 
-  const selectedOffer = getOfferByCode(parsed.data.selectedOffer);
+  const selectedOffer = findOfferByCode(parsed.data.selectedOffer);
+  if (!selectedOffer) {
+    return NextResponse.json({ error: "Unknown offer code." }, { status: 400 });
+  }
   const email = parsed.data.email ?? "guest@littlecolorbook.local";
   const deliveryMode = parsed.data.deliveryMode ?? parsed.data.orderType;
   const attribution = readAttributionSnapshot(request);

@@ -194,6 +194,10 @@ export function getOfferSubtotalForQuantity(
   return offer.subtotalCents + additionalCopyCents * Math.max(0, quantity - 1);
 }
 
+export function findOfferByCode(code: string): Offer | undefined {
+  return offers.find((offer) => offer.code === code);
+}
+
 export function getOfferByCode(code: string) {
-  return offers.find((offer) => offer.code === code) ?? offers.find((offer) => offer.code === defaultOfferCode)!;
+  return findOfferByCode(code) ?? offers.find((offer) => offer.code === defaultOfferCode)!;
 }

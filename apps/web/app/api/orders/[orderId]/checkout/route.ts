@@ -6,7 +6,7 @@ import {
   isDatabaseConfigured,
   updateOrderClientIp,
 } from "@littlecolorbook/db";
-import { getNormalizedOrderQuantity, getOfferByCode, getOfferSubtotalForQuantity } from "@littlecolorbook/shared";
+import { findOfferByCode, getNormalizedOrderQuantity, getOfferSubtotalForQuantity } from "@littlecolorbook/shared";
 import { getAppUrl, getStripe, getVerifiedStripeAccountId, isStripeConfigured } from "../../../../../lib/stripe";
 import { extractClientIp, extractClientUserAgent } from "../../../../../lib/request-ip";
 import { z } from "zod";
@@ -55,7 +55,11 @@ export async function POST(request: NextRequest, context: { params: Promise<{ or
   }
 
   const order = summary?.order;
-  const selectedOffer = getOfferByCode(parsed.data.selectedOffer ?? order?.selectedOfferCode ?? "pdf-30");
+  const requestedOfferCode = parsed.data.selectedOffer ?? order?.selectedOfferCode ?? "pdf-30";
+  const selectedOffer = findOfferByCode(requestedOfferCode);
+  if (!selectedOffer) {
+    return NextResponse.json({ error: "Unknown offer code." }, { status: 400 });
+  }
   const deliveryMode = selectedOffer.format === "print" ? "print" : "pdf";
   const customerEmail = summary?.customer?.email ?? undefined;
   const quantity = getNormalizedOrderQuantity({

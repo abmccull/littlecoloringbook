@@ -140,20 +140,6 @@ function hasPayment(summary: PortalSummary) {
   );
 }
 
-function hasPdfReady(summary: PortalSummary) {
-  return (
-    hasEvent(summary, "pdf.ready", "print.assets_ready") ||
-    [
-      "pdf_ready",
-      "awaiting_print_submission",
-      "submitted_to_lulu",
-      "in_production",
-      "shipped",
-      "delivered",
-    ].includes(summary.order.status)
-  );
-}
-
 function getMilestones(summary: PortalSummary) {
   if (summary.order.status === "failed" || summary.order.status === "support_required") {
     return [

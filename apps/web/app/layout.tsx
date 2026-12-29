@@ -56,7 +56,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html data-scroll-behavior="smooth" lang="en" style={themeVariables}>
       <body className={`${bodyFont.variable} ${displayFont.variable} ${accentFont.variable}`}>
-        {children}
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <div id="main-content">{children}</div>
         <Suspense fallback={null}>
           <AnalyticsProvider />
         </Suspense>

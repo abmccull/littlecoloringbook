@@ -57,23 +57,38 @@ function mobileShell(body: string, preheader: string) {
 </body></html>`;
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function footer(vars: SequenceVariables) {
   const unsub = vars.unsubscribeUrl ?? "{{{RESEND_UNSUBSCRIBE_URL}}}";
+  const accountUrl = escapeHtml(vars.accountUrl);
+  const supportEmail = escapeHtml(vars.supportEmail);
   return `<tr><td style="padding:28px 0 0;font-size:13px;color:#8f7a68;line-height:1.55;border-top:1px solid #f0e5d6;margin-top:28px;">
-    <a href="${vars.accountUrl}" style="color:#8f7a68;">Manage your account</a>
+    <a href="${accountUrl}" style="color:#8f7a68;">Manage your account</a>
     &nbsp;·&nbsp;
-    <a href="mailto:${vars.supportEmail}" style="color:#8f7a68;">${vars.supportEmail}</a>
+    <a href="mailto:${supportEmail}" style="color:#8f7a68;">${supportEmail}</a>
     &nbsp;·&nbsp;
     ${unsub}
   </td></tr>`;
 }
 
 function primaryButton(href: string, label: string) {
-  return `<a href="${href}" style="background:#ff6b57;color:#fff;padding:14px 22px;text-decoration:none;border-radius:999px;font-weight:600;display:inline-block;">${label}</a>`;
+  return `<a href="${escapeHtml(href)}" style="background:#ff6b57;color:#fff;padding:14px 22px;text-decoration:none;border-radius:999px;font-weight:600;display:inline-block;">${escapeHtml(label)}</a>`;
 }
 
 function greeting(vars: SequenceVariables) {
   return vars.firstName && vars.firstName.trim() ? `Hi ${vars.firstName.trim()},` : "Hi,";
+}
+
+function greetingHtml(vars: SequenceVariables) {
+  return escapeHtml(greeting(vars));
 }
 
 function paragraph(html: string) {
@@ -111,8 +126,8 @@ Happy coloring.
 P.S. If your first page didn't come out the way you hoped, hit reply. I read every one.`;
 
       const body = [
-        paragraph(intro),
-        paragraph(`Your free sample page is ready — <a href="${sampleLink}" style="color:#ff6b57;">grab it here</a>.`),
+        paragraph(greetingHtml(vars)),
+        paragraph(`Your free sample page is ready — <a href="${escapeHtml(sampleLink)}" style="color:#ff6b57;">grab it here</a>.`),
         paragraph("Print it tonight. Hand it to your kid with a crayon. That's the whole thing."),
         paragraph(
           "The best photos for coloring pages are the candids, not the posed ones. A messy breakfast face. Your kid mid-laugh. The dog photobombing Christmas morning.",
@@ -149,7 +164,7 @@ Try it with a new photo: ${vars.sampleUrlNew ?? vars.shopUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("A quick look at what other moms are doing with the pages we send them."),
         paragraph("<strong>Rainy afternoon.</strong> Hand the printed page over with a fresh box of crayons. Twenty quiet minutes. Screen-free. Done."),
         paragraph("<strong>Birthday bag.</strong> Print a few, tuck them in with the party favors. The birthday kid colors their own face in the car ride home."),
@@ -183,7 +198,7 @@ Try one: ${vars.shopUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("A cheat sheet for picking photos your kid will actually want to color."),
         paragraph("<strong>Works great:</strong> single clear face, candid action shots, pets mid-zoomie, siblings piled on the couch."),
         paragraph("<strong>Works okay:</strong> posed school photos, group shots with the kid front and center."),
@@ -218,7 +233,7 @@ Start your book: ${vars.shopUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("You saw what one page looks like. Here's the easy next step: turn the rest of your camera roll into a 30-page book."),
         paragraph(`Use code <strong>${code}</strong> at checkout for 10% off your first book. Good ${expiresLabel}.`),
         paragraph("30 pages is the easiest first book. 100 pages is the best-value keepsake when your camera roll is already packed."),
@@ -249,11 +264,11 @@ If you're already set: the 30-page book is the easiest first yes. 100 pages is t
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Quick check-in."),
         paragraph("If the first sample didn't come out the way you hoped, I'd love to know why. Just hit reply — the real team reads every one."),
         paragraph("If you're mulling it over: no hurry. Your account and the free sample are still here when you're ready."),
-        paragraph(`If you're already set: <a href="${vars.shopUrl}" style="color:#ff6b57;">start your book here</a>.`),
+        paragraph(`If you're already set: <a href="${escapeHtml(vars.shopUrl)}" style="color:#ff6b57;">start your book here</a>.`),
         paragraph("— The Little Color Book team"),
         footer(vars),
       ].join("");
@@ -283,7 +298,7 @@ If you want to look at your order: ${vars.accountUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Thanks for your order. Your book is either on the way or already in your downloads — either way, here's one small idea for tonight:"),
         paragraph("Hand it over with a fresh box of crayons. Sit down too, pick a page, color with your kid for ten minutes. The colored page goes on the fridge. The memory lasts longer than the book."),
         `<tr><td style="padding:16px 0 24px;">${primaryButton(vars.accountUrl, "View my order")}</td></tr>`,
@@ -313,12 +328,12 @@ Just hit reply with a photo or a sentence. If you loved it, say so — I'll feat
 
 P.S. You can opt-in to being featured from your account settings: ${vars.accountUrl}/settings`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Did your kid actually color it?"),
         paragraph("I ask because the best pages come from parents who tell me what happened. The messy ones. The ones where the dog got scribbled in. The one a grandma cried over."),
         paragraph("Just hit reply — a photo, a sentence. If you loved it, say so. I'll feature a few favorites in our newsletter (only with your okay)."),
         paragraph("— The Little Color Book team"),
-        paragraph(`<strong>P.S.</strong> You can opt-in to being featured from <a href="${vars.accountUrl}/settings" style="color:#ff6b57;">your account settings</a>.`),
+        paragraph(`<strong>P.S.</strong> You can opt-in to being featured from <a href="${escapeHtml(vars.accountUrl)}/settings" style="color:#ff6b57;">your account settings</a>.`),
         footer(vars),
       ].join("");
       return { text, html: mobileShell(body, "One reply, one line. Tell me what your kid did.") };
@@ -345,7 +360,7 @@ The pages you already paid for can do more than one shift. A short list from oth
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("The pages you already paid for can do more than one shift. A short list from other moms:"),
         paragraph("1. <strong>Rainy afternoon</strong> — the classic.<br/>2. <strong>Birthday bag</strong> — tuck a page into party favors.<br/>3. <strong>Road trip</strong> — swap the tablet for a crayon caddy.<br/>4. <strong>Grandma copy</strong> — mail a page with the original photo.<br/>5. <strong>Restaurant quiet time</strong> — three pages and a pencil.<br/>6. <strong>Sibling gift</strong> — if it's coming up, you already have the book."),
         paragraph("— The Little Color Book team"),
@@ -377,7 +392,7 @@ Start it: ${vars.shopUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Two of the most-requested follow-up orders we see:"),
         paragraph("<strong>A sibling copy.</strong> Same photos, different kid's name on the cover. They feel equally seen."),
         paragraph("<strong>A grandma copy.</strong> Same book, mailed straight to her. Every grandparent we've ever shipped to has texted about it."),
@@ -409,7 +424,7 @@ Start your next book: ${vars.shopUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("You probably took a hundred more photos since your last book. Some of them are the sequel."),
         paragraph("A first day of school. A vacation. A new haircut. A sibling finally tall enough to stand next to the older one."),
         paragraph("Thirty more pages turns the last two months into a real keepsake. A hundred pages is a year-in-review."),
@@ -443,9 +458,9 @@ If your camera roll has picked up another few hundred photos since then (it prob
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("It's been a while since your last order. Nothing formal — just thought I'd wave."),
-        paragraph(`Your account is <a href="${vars.accountUrl}" style="color:#ff6b57;">still right here</a>.`),
+        paragraph(`Your account is <a href="${escapeHtml(vars.accountUrl)}" style="color:#ff6b57;">still right here</a>.`),
         paragraph("If your camera roll has picked up another few hundred photos since then (it probably has), your next book might already be writing itself."),
         paragraph("— The Little Color Book team"),
         footer(vars),
@@ -473,7 +488,7 @@ Start a gift book: ${vars.shopUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Quick thought for you."),
         paragraph("The best gifts don't come from stores. They come from your camera roll. A spiral coloring book made from this year's favorite photos — that's the one that gets saved."),
         paragraph("Works for birthdays, Mother's Day, Father's Day, Thanksgiving, and Christmas morning."),
@@ -505,7 +520,7 @@ ${vars.shopUrl}
 
 P.S. If you want to stop hearing from me, there's a one-click unsubscribe at the bottom. I won't take it personally.`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph(`One-time nudge — <strong>20% off any book</strong>, code <strong>${code}</strong>. Expires Sunday.`),
         paragraph("If you're not coming back, no hard feelings. If you are, use it on the 100-page keepsake — it actually makes a dent."),
         `<tr><td style="padding:16px 0 24px;">${primaryButton(vars.shopUrl, `Come back (${code})`)}</td></tr>`,
@@ -540,7 +555,7 @@ If anything didn't look right, hit reply. We'll sort it out.
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Looks like the tab closed on you mid-checkout. Happens to everyone — babies, phone calls, a dog, a sibling."),
         paragraph("Your book is still in draft. You can pick up right where you left off."),
         `<tr><td style="padding:16px 0 24px;">${primaryButton(resumeUrl, "Finish my book")}</td></tr>`,
@@ -574,7 +589,7 @@ Pick up where you left off: ${resumeUrl}
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Checking back in. Two things worth saying:"),
         paragraph("<strong>1.</strong> Question people ask before checkout: \"what if a page doesn't turn out?\" Easy answer — if one doesn't work, we regenerate it free until it does. No hoops."),
         paragraph("<strong>2.</strong> Stuck picking photos? Candids win. A blurry laughing shot beats a posed school photo every time."),
@@ -607,7 +622,7 @@ If this isn't the right time, no worries — your draft will stay here for when 
 
 — The Little Color Book team`;
       const body = [
-        paragraph(intro),
+        paragraph(greetingHtml(vars)),
         paragraph("Last one from me on this."),
         paragraph(`Code <strong>${code}</strong> is 10% off if you finish your order in the next 48 hours.`),
         `<tr><td style="padding:16px 0 24px;">${primaryButton(resumeUrl, `Finish my book (${code})`)}</td></tr>`,

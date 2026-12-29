@@ -46,10 +46,12 @@ async function resolveAdminSession(): Promise<AdminSession | null> {
 
   const email = user.primaryEmail?.toLowerCase() ?? null;
   const allowlist = getAdminEmailAllowlist();
-  if (allowlist.length > 0) {
-    if (!email || !allowlist.includes(email)) {
+  if (allowlist.length === 0) {
+    if (process.env.NODE_ENV === "production") {
       return null;
     }
+  } else if (!email || !allowlist.includes(email)) {
+    return null;
   }
 
   return {

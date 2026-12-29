@@ -5,13 +5,16 @@
   "type": "module",
   "dependencies": {
     "@littlecolorbook/shared": "file:../shared",
-    "@neondatabase/serverless": "^1.0.2",
-    "drizzle-orm": "^0.45.2"
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4"
   },
   "exports": {
     ".": "./src/index.ts",
     "./client": "./src/client.ts",
     "./repositories": "./src/repositories.ts",
     "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
   }
 }

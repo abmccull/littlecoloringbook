@@ -104,21 +104,6 @@ export function ShippingCheckoutForm({
   const resolvedReturnHref = returnHref ?? `/create?offer=${encodeURIComponent(offer.code)}`;
   const resolvedReturnLabel = returnLabel ?? "Back to builder";
 
-  if (!orderId) {
-    return (
-      <section className="builder-card">
-        <span className="pill pill-coral">Delivery</span>
-        <h1>Choose the spiral book first, then pick delivery.</h1>
-        <p className="lede">Once your print order is started, this page shows real delivery choices and your final total before payment.</p>
-        <div className="hero-actions">
-          <Link className="button button-primary" href="/create?offer=print-30">
-            Go to Book Builder
-          </Link>
-        </div>
-      </section>
-    );
-  }
-
   async function requestQuotes() {
     setIsQuoting(true);
     setErrorMessage(null);
@@ -184,6 +169,21 @@ export function ShippingCheckoutForm({
     setHasAutoQuoted(true);
     void requestQuotes();
   }, [city, fullName, hasAutoQuoted, isPaidUpgrade, isQuoting, line1, phone, postalCode, quotes.length, state]);
+
+  if (!orderId) {
+    return (
+      <section className="builder-card">
+        <span className="pill pill-coral">Delivery</span>
+        <h1>Choose the spiral book first, then pick delivery.</h1>
+        <p className="lede">Once your print order is started, this page shows real delivery choices and your final total before payment.</p>
+        <div className="hero-actions">
+          <Link className="button button-primary" href="/create?offer=print-30">
+            Go to Book Builder
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   async function handleCheckout() {
     if (!selectedQuote) {

@@ -54,7 +54,6 @@ export async function assertColoringPageQC(buffer: Buffer): Promise<ColoringPage
   let midtonePixels = 0;
   let pureBlackPixels = 0;
   let pureWhitePixels = 0;
-  let nearBlackPixels = 0;
 
   for (let i = 0, p = 0; i < rgbPixels.length; i += rgbChannels, p += 1) {
     const r = rgbPixels[i];
@@ -67,7 +66,7 @@ export async function assertColoringPageQC(buffer: Buffer): Promise<ColoringPage
     if (sat > 0.08 && maxC > 30) coloredPixels += 1;
 
     const y = grayPixels[p];
-    if (y <= 20) { nearBlackPixels += 1; pureBlackPixels += 1; }
+    if (y <= 20) { pureBlackPixels += 1; }
     else if (y >= 240) pureWhitePixels += 1;
     else if (y > 80 && y < 200) midtonePixels += 1;
   }

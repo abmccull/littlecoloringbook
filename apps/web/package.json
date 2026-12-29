@@ -12,35 +12,38 @@
     "@littlecolorbook/pipeline": "file:../../packages/pipeline",
     "@littlecolorbook/shared": "file:../../packages/shared",
     "@neondatabase/auth": "0.2.0-beta.1",
-    "@sentry/nextjs": "^10.49.0",
+    "@sentry/nextjs": "^10.78.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "next": "^16.2.2",
-    "posthog-js": "^1.365.0",
+    "next": "^16.5.3",
+    "posthog-js": "^1.467.15",
     "posthog-node": "5.29.2",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
     "sharp": "^0.34.5",
-    "stripe": "^22.0.0",
-    "zod": "^4.3.6",
-    "js-yaml": "^4.1.0",
+    "stripe": "^22.6.2",
+    "zod": "^4.6.7",
+    "js-yaml": "^4.3.3",
     "@littlecolorbook/ads": "file:../../packages/ads",
     "@littlecolorbook/creative": "file:../../packages/creative",
     "@littlecolorbook/gamma": "file:../../packages/gamma",
     "@littlecolorbook/voiceover": "file:../../packages/voiceover"
   },
   "devDependencies": {
-    "@types/node": "^25.5.2",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "typescript": "^6.0.2"
+    "@types/node": "^25.9.13",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.7"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit"
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
   },
   "packageManager": "npm@10.9.2"
 }

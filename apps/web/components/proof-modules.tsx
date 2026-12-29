@@ -129,7 +129,7 @@ function SpiralBookPreview({
       {pageSrc ? (
         <img alt="" aria-hidden="true" className="spiral-book-page-peek" src={pageSrc} />
       ) : null}
-      <img alt="" className="spiral-book-mockup-image" src={bookMockupSrc} />
+      <img alt="" aria-hidden="true" className="spiral-book-mockup-image" src={bookMockupSrc} />
     </div>
   );
 }

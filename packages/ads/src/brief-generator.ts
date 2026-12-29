@@ -1,5 +1,5 @@
 import type { AdBrief } from "./types";
-import { thompsonSample, sampleBeta } from "./thompson-sampling";
+import { thompsonSample } from "./thompson-sampling";
 import type { BanditArm } from "./thompson-sampling";
 import { bundledCampaignTaxonomy } from "./campaign-taxonomy";
 

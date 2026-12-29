@@ -56,7 +56,7 @@ function SourceCell({ data }: { data: EvalRowData }) {
         <a href={data.sourceUrl} target="_blank" rel="noreferrer">
           <img
             src={data.sourceUrl}
-            alt="source"
+            alt="Source photo for this eval sample"
             style={{ width: "100%", borderRadius: "4px", border: "1px solid var(--line)" }}
           />
         </a>

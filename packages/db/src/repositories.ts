@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, asc, avg, count, desc, eq, gt, gte, inArray, isNotNull, lt, lte, ne, sql, sum } from "drizzle-orm";
+import { and, asc, avg, count, desc, eq, gt, gte, inArray, isNotNull, lt, lte, ne, sql } from "drizzle-orm";
 import {
   getNormalizedOrderQuantity,
   getOfferByCode,
@@ -55,11 +55,9 @@ import {
   ticketPriorityValues,
   ticketStatusValues,
   capiEvents,
-  capiEventStatusValues,
   metaApiCalls,
   organicPosts,
   organicPostMetrics,
-  organicPostApprovalStatusValues,
   adCampaigns,
   adSets,
   ads,
@@ -94,8 +92,6 @@ import type {
   CreativeAssetComplianceStatus,
   CreativeBriefKind,
   CreativeAssetTagsJson,
-  NewCreativeBrief,
-  NewCreativeAsset,
   ProcessingJob,
   ProcessingJobKind,
   ProcessingJobPayloadMap,
@@ -107,7 +103,6 @@ import type {
   DmMessage,
   MetaWebhookStatus,
   DmKeywordResponse,
-  NewDmKeywordResponse,
   KeywordResponseMatchKind,
   KlingJobStatus,
   KlingUsage,
@@ -6885,7 +6880,6 @@ import {
 } from "./schema";
 import type {
   CopyElement,
-  NewCopyElement,
   CopyElementKind,
   BriefElementIds,
 } from "./schema";
