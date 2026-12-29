@@ -1,7 +1,7 @@
 import "server-only";
 
 import { NextRequest, NextResponse } from "next/server";
-import { getInternalJobSecret } from "./internal-jobs";
+import { getInternalJobSecret, secretsEqual } from "./internal-jobs";
 
 function getAgentApiKey(): string | null {
   return process.env.AGENT_API_KEY ?? null;
@@ -40,8 +40,8 @@ export function authorizeAgentRequest(request: NextRequest): NextResponse | null
     );
   }
 
-  const validInternal = internalSecret && provided === internalSecret;
-  const validAgent = agentKey && provided === agentKey;
+  const validInternal = Boolean(internalSecret && secretsEqual(provided, internalSecret));
+  const validAgent = Boolean(agentKey && secretsEqual(provided, agentKey));
 
   if (!validInternal && !validAgent) {
     return NextResponse.json(
@@ -68,7 +68,14 @@ export function authorizeAdminAgentRequest(request: NextRequest): NextResponse |
   const adminEmail = request.headers.get("x-admin-email")?.toLowerCase() ?? "";
   const adminEmails = getAdminEmails();
 
-  if (adminEmails.length > 0 && !adminEmails.includes(adminEmail)) {
+  if (adminEmails.length === 0) {
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: { code: "FORBIDDEN", message: "ADMIN_EMAILS must be configured in production." } },
+        { status: 403 },
+      );
+    }
+  } else if (!adminEmails.includes(adminEmail)) {
     return NextResponse.json(
       { error: { code: "FORBIDDEN", message: "x-admin-email not in ADMIN_EMAILS list." } },
       { status: 403 },

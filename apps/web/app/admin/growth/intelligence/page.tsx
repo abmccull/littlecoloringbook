@@ -421,7 +421,6 @@ export default async function IntelligenceOverviewPage() {
 
   // Retirement candidates across ALL kinds: get copy elements for all kinds
   const allElements = await listCopyElements({ limit: 500 });
-  const allElementIds = allElements.map((e) => e.id);
 
   // Fetch perf for all elements in batches by kind to avoid "provide elementIds or kind" constraint
   const [bodyPerf, ctaPerf, vsPerf] = await Promise.all([

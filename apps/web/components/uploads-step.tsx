@@ -26,21 +26,6 @@ export function UploadsStep({ deliveryMode, orderId, selectedOffer, initialUploa
   const [isUploading, setIsUploading] = useState(false);
   const [showAddOns, setShowAddOns] = useState(false);
 
-  if (!orderId) {
-    return (
-      <section className="builder-card">
-        <span className="pill pill-sun">Photo upload</span>
-        <h1>Pick the book first, then add the photos.</h1>
-        <p className="lede">Once you choose the size, this becomes the step where your camera roll turns into the real book.</p>
-        <div className="hero-actions">
-          <Link className="button button-primary" href="/create">
-            Choose My Book
-          </Link>
-        </div>
-      </section>
-    );
-  }
-
   const resolvedMode = deliveryMode === "print" ? "print" : "pdf";
   const offer = getOfferByCode(selectedOffer ?? defaultOffer);
   const merchOffer = getConsumerOffer(offer.format === "print" ? (`pdf-${offer.designs}` as OfferCode) : offer.code);
@@ -68,6 +53,21 @@ export function UploadsStep({ deliveryMode, orderId, selectedOffer, initialUploa
       },
     );
   }, [offer.code, orderId, requiredUploads, resolvedMode, uploadedCount, uploadsReady]);
+
+  if (!orderId) {
+    return (
+      <section className="builder-card">
+        <span className="pill pill-sun">Photo upload</span>
+        <h1>Pick the book first, then add the photos.</h1>
+        <p className="lede">Once you choose the size, this becomes the step where your camera roll turns into the real book.</p>
+        <div className="hero-actions">
+          <Link className="button button-primary" href="/create">
+            Choose My Book
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   function handleCheckout() {
     if (!uploadsReady) {

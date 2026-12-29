@@ -2,7 +2,6 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import sharp from "sharp";
 import { assertColoringPageQC, type ColoringPageQcResult } from "./coloring-page-qc";
 import {
-  asRecord,
   estimateInteriorPageCount,
   extractGeneratedImage,
   normalizeCoverStyle,
@@ -86,8 +85,8 @@ const PRINT_COVER_PAGE = {
   height: 810,
 };
 
-const TIER_1_MODEL = "gemini-2.5-flash-image";
-const TIER_2_MODEL = "gemini-3.1-flash-image-preview";
+const _TIER_1_MODEL = "gemini-2.5-flash-image";
+const _TIER_2_MODEL = "gemini-3.1-flash-image-preview";
 const TIER_3_MODEL = "gemini-3-pro-image-preview";
 // Post-2026-04-21: ladder contains only Pro. Flash tiers kept as named
 // constants so env overrides (GEMINI_IMAGE_ATTEMPT_N_MODEL) still resolve,
@@ -307,7 +306,7 @@ function getGeminiApiBaseUrl() {
   return (process.env.GEMINI_API_BASE_URL ?? "https://generativelanguage.googleapis.com").replace(/\/$/, "");
 }
 
-function isGeminiConfigured() {
+function _isGeminiConfigured() {
   return Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY);
 }
 
@@ -364,7 +363,7 @@ export function getPipelineRenderSettings(deliveryMode: DeliveryMode, jobKind: P
   };
 }
 
-function getFallbackModel(primaryModel: string) {
+function _getFallbackModel(primaryModel: string) {
   return process.env.GEMINI_IMAGE_FALLBACK_MODEL ?? (primaryModel === FALLBACK_IMAGE_MODEL ? PRIMARY_IMAGE_MODEL : FALLBACK_IMAGE_MODEL);
 }
 
@@ -1015,7 +1014,7 @@ function calculateQaScore(input: { qaFlags: string[]; qaMetrics: PageQualityMetr
   );
 }
 
-async function removeSmallBlackComponents(pngBuffer: Buffer, minComponentSize: number, foregroundThreshold: number = 128) {
+async function _removeSmallBlackComponents(pngBuffer: Buffer, minComponentSize: number, foregroundThreshold: number = 128) {
   const raw = await sharp(pngBuffer).grayscale().raw().toBuffer({ resolveWithObject: true });
   const { data: source, info } = raw;
   const width = info.width;
@@ -1483,7 +1482,7 @@ async function drawTextPage(input: {
   }
 }
 
-async function createDownloadPdf(input: {
+async function _createDownloadPdf(input: {
   childFirstName?: string | null;
   dedicationText?: string | null;
   designCount: number;
@@ -1515,7 +1514,7 @@ async function createDownloadPdf(input: {
   return Buffer.from(await doc.save());
 }
 
-async function createPrintInteriorPdf(input: {
+async function _createPrintInteriorPdf(input: {
   childFirstName?: string | null;
   dedicationText?: string | null;
   designCount: number;
@@ -1587,7 +1586,7 @@ async function createPrintInteriorPdf(input: {
   return Buffer.from(await doc.save());
 }
 
-async function createPrintCoverPdf(input: {
+async function _createPrintCoverPdf(input: {
   coverStyle?: string | null;
   designCount: number;
   titleName?: string | null;

@@ -3,7 +3,6 @@ import "server-only";
 import {
   getCohortRevenueMatrix,
   type CohortCell,
-  type CohortSize,
 } from "@littlecolorbook/db";
 
 export const COHORT_MAX_MONTHS_SINCE = 11; // 0..11 inclusive = 12 months

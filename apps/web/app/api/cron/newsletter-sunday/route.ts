@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
   });
 
   let resendBroadcastId: string | null = null;
-  let scheduledFor = sundayBroadcastAt();
+  const scheduledFor = sundayBroadcastAt();
 
   if (isResendAudiencesConfigured()) {
     try {

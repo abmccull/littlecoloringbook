@@ -1,6 +1,10 @@
 function escape(value: unknown): string {
   if (value === null || value === undefined) return "";
-  const str = value instanceof Date ? value.toISOString() : String(value);
+  let str = value instanceof Date ? value.toISOString() : String(value);
+  // Neutralize spreadsheet formula injection in admin CSV exports.
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
   if (/[,"\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }

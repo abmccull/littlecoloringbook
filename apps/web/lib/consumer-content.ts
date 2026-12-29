@@ -1,4 +1,8 @@
-import type { OfferCode } from "@littlecolorbook/shared";
+import { getOfferByCode, type OfferCode } from "@littlecolorbook/shared";
+
+function catalogDollars(code: OfferCode) {
+  return getOfferByCode(code).subtotalCents / 100;
+}
 
 export type BadgeTone = "sun" | "coral" | "mint" | "sky";
 
@@ -150,8 +154,8 @@ export const consumerOffers: ConsumerOffer[] = [
     badge: "First book",
     badgeTone: "sky",
     designs: 30,
-    pdfPrice: 29,
-    printPrice: 49,
+    pdfPrice: catalogDollars("pdf-30"),
+    printPrice: catalogDollars("print-30"),
     description: "30 favorite photos. The fastest way to have the book in their hands tonight.",
     ctaLabel: "Start with The Starter Book",
     comparisonNote: "Pick this when you want the first book without overthinking which photos.",
@@ -162,8 +166,8 @@ export const consumerOffers: ConsumerOffer[] = [
     badge: "Most families pick this",
     badgeTone: "mint",
     designs: 50,
-    pdfPrice: 39,
-    printPrice: 64,
+    pdfPrice: catalogDollars("pdf-50"),
+    printPrice: catalogDollars("print-50"),
     description: "50 pages. Enough room for birthdays, pets, siblings, and every moment worth coloring.",
     ctaLabel: "Build My Family Memory Book",
     comparisonNote: "Pick this when you have more than a handful of favorites but don't need all 100.",
@@ -175,8 +179,8 @@ export const consumerOffers: ConsumerOffer[] = [
     badge: "Best value",
     badgeTone: "coral",
     designs: 100,
-    pdfPrice: 59,
-    printPrice: 99,
+    pdfPrice: catalogDollars("pdf-100"),
+    printPrice: catalogDollars("print-100"),
     description: "100 pages. Every birthday, every pet, every silly moment in one book.",
     ctaLabel: "Get The Complete Collection",
     comparisonNote: "Pick this for the lowest cost per page and room for the whole family story.",

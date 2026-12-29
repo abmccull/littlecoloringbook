@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "../../../components/brand-logo";
 import { MagicLinkForm } from "../../../components/auth/magic-link-form";
+import { SkipTarget } from "../../../components/skip-target";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function SignInPage({
       <header className="topbar topbar-flow">
         <BrandLogo href="/" subtitle="sign in" />
       </header>
+      <SkipTarget />
 
       <section className="portal-card">
         <span className="pill">Email code</span>

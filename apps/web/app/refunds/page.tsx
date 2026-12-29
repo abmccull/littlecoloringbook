@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "../../components/brand-logo";
+import { SkipTarget } from "../../components/skip-target";
 
 export const metadata = {
   title: "Refund Policy | Little Color Book",
@@ -16,6 +17,7 @@ export default function RefundsPolicyPage() {
           Home
         </Link>
       </header>
+      <SkipTarget />
 
       <section className="portal-card" style={{ maxWidth: "720px", margin: "24px auto" }}>
         <span className="pill">Policy</span>

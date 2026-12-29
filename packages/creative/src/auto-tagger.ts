@@ -51,7 +51,6 @@ function safeDefaultTags(model: string): SemanticTags {
 // Keeps a bounded in-process cache so repeated retag calls (e.g. in the
 // backfill script) don't re-call the API for the same image content.
 
-type LruEntry = { key: string; value: SemanticTags };
 
 class LruCache {
   private readonly maxSize: number;

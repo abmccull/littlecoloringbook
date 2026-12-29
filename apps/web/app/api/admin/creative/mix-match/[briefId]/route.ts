@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeInternalJobRequest } from "../../../../../../lib/internal-jobs";
 import {
-  getCopyElementById,
   listCopyElements,
   copyElementKindValues,
 } from "@littlecolorbook/db";

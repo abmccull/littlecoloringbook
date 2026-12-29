@@ -2,6 +2,7 @@ import { OfferCard } from "../components/offer-card";
 import { FaqAccordion } from "../components/faq-accordion";
 import { MarketingFooter } from "../components/marketing-footer";
 import { MarketingHeader } from "../components/marketing-header";
+import { SkipTarget } from "../components/skip-target";
 import { HeroProofModule, ParentQuoteBlock, ProofStrip, UseCaseModule } from "../components/proof-modules";
 import { Section } from "../components/section";
 import { TrackVisibilityStage } from "../components/track-visibility-stage";
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <main>
       <MarketingHeader />
+      <SkipTarget />
 
       <section className="hero-home-shell" id="homepage-proof-module">
         <div className="hero-home-surface">

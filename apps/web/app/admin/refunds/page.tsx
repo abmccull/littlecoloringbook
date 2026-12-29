@@ -18,7 +18,7 @@ export default async function AdminRefundsPage() {
   const queue = await listAdminRefundQueue(50);
 
   return (
-    <main className="admin-main" style={{ padding: "24px" }}>
+    <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
       <p>
         <Link href="/admin">← admin home</Link>
       </p>

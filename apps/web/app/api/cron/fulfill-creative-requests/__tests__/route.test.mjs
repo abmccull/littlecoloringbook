@@ -12,7 +12,7 @@
  * Playwright smoke suite once the cron is deployed.
  */
 
-import { test, describe, mock, beforeEach } from "node:test";
+import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 
 // ─── Inline re-implementation of the pure helpers from route.ts ───────────────
@@ -44,7 +44,7 @@ function extractAssetIds(result) {
 
 // ─── Mock infrastructure ──────────────────────────────────────────────────────
 
-function makeRequest(headers = {}) {
+function _makeRequest(headers = {}) {
   return {
     headers: { get: (k) => headers[k] ?? null },
     nextUrl: { searchParams: new URLSearchParams() },
@@ -171,7 +171,7 @@ describe("cron handler logic (mocked)", () => {
     const summary = makeSummary();
 
     // Simulate: briefJson that fails Zod parse
-    const invalidBriefJson = { brief: { kind: "INVALID_KIND" } };
+    const _invalidBriefJson = { brief: { kind: "INVALID_KIND" } };
 
     // Simulate what the handler does
     const result = { success: false, error: { message: "invalid kind" } };

@@ -13,6 +13,7 @@ import { getOfferByCode } from "@littlecolorbook/shared";
 import { getIntegrationStatus } from "@littlecolorbook/shared/env";
 import { createSignedDownloadUrl, objectExists } from "@littlecolorbook/shared/storage";
 import { and, desc, eq } from "drizzle-orm";
+import { SkipTarget } from "../../../../../components/skip-target";
 import { requireAdminSession } from "../../../../../lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -230,6 +231,7 @@ export default async function AdminGenerationDebugPage({
           Admin home
         </Link>
       </header>
+      <SkipTarget />
 
       <section className="surface admin-generation-debug-hero">
         <div className="section-copy">

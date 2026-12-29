@@ -1,5 +1,6 @@
 import "server-only";
 
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { enqueueProcessingJob, isDatabaseConfigured } from "@littlecolorbook/db";
 import type { ProcessingJobKind, ProcessingJobPayloadMap } from "@littlecolorbook/db";
@@ -9,6 +10,15 @@ type InternalJobPayloadMap = ProcessingJobPayloadMap;
 
 export function getInternalJobSecret() {
   return process.env.CRON_SECRET ?? process.env.INTERNAL_JOB_SECRET ?? null;
+}
+
+export function secretsEqual(left: string, right: string) {
+  const leftBuffer = Buffer.from(left);
+  const rightBuffer = Buffer.from(right);
+  if (leftBuffer.length !== rightBuffer.length) {
+    return false;
+  }
+  return timingSafeEqual(leftBuffer, rightBuffer);
 }
 
 export function isInternalJobSecretConfigured() {
@@ -31,7 +41,7 @@ export function authorizeInternalJobRequest(request: NextRequest) {
   const headerToken = request.headers.get("x-internal-job-secret");
   const token = bearerToken ?? headerToken;
 
-  if (token !== secret) {
+  if (!token || !secretsEqual(token, secret)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

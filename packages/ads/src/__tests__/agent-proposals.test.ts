@@ -3,7 +3,6 @@ import {
   agentProposalInputSchema,
   classifyProposalApproval,
 } from "../agent-proposals";
-import type { AgentProposalKind } from "../agent-proposals";
 
 // ─── Schema validation tests ──────────────────────────────────────────────────
 

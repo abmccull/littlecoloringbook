@@ -122,9 +122,9 @@ const allOccasions: Record<string, OccasionModule> = {
  * runtime safety).
  */
 export function getOccasion(id: OccasionId): OccasionModule {
-  const module = allOccasions[id];
-  if (module === undefined) {
+  const occasion = allOccasions[id];
+  if (occasion === undefined) {
     throw new Error(`Unknown occasion id: "${id}".`);
   }
-  return module;
+  return occasion;
 }

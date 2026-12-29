@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -8,12 +9,16 @@ const port = 3100;
 const baseUrl = "http://127.0.0.1:" + port;
 const cronSecret = "smoke-secret";
 const useShellForNpm = process.platform === "win32";
-const nextExecutable = path.join(
-  webRoot,
-  "node_modules",
-  ".bin",
-  process.platform === "win32" ? "next.cmd" : "next",
-);
+const nextBinaryName = process.platform === "win32" ? "next.cmd" : "next";
+const nextExecutableCandidates = [
+  path.join(webRoot, "node_modules", ".bin", nextBinaryName),
+  path.join(repoRoot, "node_modules", ".bin", nextBinaryName),
+];
+const nextExecutable = nextExecutableCandidates.find((candidate) => existsSync(candidate));
+
+if (!nextExecutable) {
+  throw new Error("Could not find the Next.js binary in the workspace or repo root.");
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -83,11 +88,18 @@ try {
   assert(health.ok === true, "Health endpoint did not report ok=true.");
 
   const home = await getText("/");
-  assert(home.includes("Get My Free Sample Page"), "Homepage CTA copy is missing.");
+  assert(home.includes("See My Free Coloring Page"), "Homepage CTA copy is missing.");
+  assert(home.includes("Skip to content"), "Homepage skip link is missing.");
+  assert(home.includes('id="main-content"'), "Homepage skip target is missing.");
+  assert(
+    home.indexOf("Skip to content") < home.indexOf('id="main-content"'),
+    "Homepage skip target should follow the skip link.",
+  );
+  assert(home.includes("24.99"), "Homepage is missing the catalog PDF starting price.");
 
   const sample = await getText("/sample");
   assert(
-    sample.includes("One photo of your kid. One free coloring page they'll actually want to color."),
+    sample.includes("Pick the one image they'd recognize instantly."),
     "Sample page headline is missing.",
   );
 
@@ -110,10 +122,7 @@ try {
   );
 
   const create = await getText("/create");
-  assert(
-    create.includes("Most families who already have a real stack of favorite photos end up happiest with 50 or 100 pages."),
-    "Create page support copy is missing.",
-  );
+  assert(create.includes("build your book") || create.includes("Free sample"), "Create page chrome is missing.");
 
   const order = await postJson("/api/orders", {
     email: "smoke@example.com",

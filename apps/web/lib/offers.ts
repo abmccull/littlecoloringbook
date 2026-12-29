@@ -1,3 +1,5 @@
+import { getOfferByCode } from "@littlecolorbook/shared";
+
 export type Offer = {
   code: string;
   name: string;
@@ -13,8 +15,8 @@ export const featuredOffers: Offer[] = [
     code: "pdf-30",
     name: "Signature Memory Book",
     designs: 30,
-    pdfPrice: 29,
-    printPrice: 49,
+    pdfPrice: getOfferByCode("pdf-30").subtotalCents / 100,
+    printPrice: getOfferByCode("print-30").subtotalCents / 100,
     badge: "Best place to start",
     description: "The easiest first order. Enough pages to feel like a real keepsake without turning the decision into homework.",
   },
@@ -22,8 +24,8 @@ export const featuredOffers: Offer[] = [
     code: "pdf-50",
     name: "Storybook Deluxe",
     designs: 50,
-    pdfPrice: 39,
-    printPrice: 64,
+    pdfPrice: getOfferByCode("pdf-50").subtotalCents / 100,
+    printPrice: getOfferByCode("print-50").subtotalCents / 100,
     badge: "Most Popular",
     description: "The strongest value upgrade for fuller camera rolls, birthdays, sibling stories, and gift-worthy memory books.",
   },
@@ -31,8 +33,8 @@ export const featuredOffers: Offer[] = [
     code: "pdf-100",
     name: "Year of Memories",
     designs: 100,
-    pdfPrice: 59,
-    printPrice: 99,
+    pdfPrice: getOfferByCode("pdf-100").subtotalCents / 100,
+    printPrice: getOfferByCode("print-100").subtotalCents / 100,
     badge: "Best Value",
     description: "The high-anchor keepsake for vacations, year-in-review albums, grandparents, and memory-heavy photo libraries.",
   },

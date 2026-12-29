@@ -3,7 +3,9 @@ import "server-only";
 import Stripe from "stripe";
 import { getAppUrlEnv } from "@littlecolorbook/shared/env";
 
-const stripeApiVersion = "2026-02-25.clover";
+// Checkout and webhooks were written against the clover Stripe API.
+// Stripe SDK 22 types only list the SDK default version, so this keeps the runtime pin.
+const stripeApiVersion = "2026-02-25.clover" as Stripe.LatestApiVersion;
 
 let stripeClient: Stripe | undefined;
 let stripeAccountIdPromise: Promise<string> | undefined;

@@ -6,7 +6,6 @@ import { uploadObject } from "@littlecolorbook/shared/storage";
 import {
   insertCreativeBrief,
   insertCreativeAsset,
-  updateCreativeAssetCompliance,
   getCopyElementById,
   touchCopyElementUsage,
 } from "@littlecolorbook/db/repositories";

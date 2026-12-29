@@ -6,7 +6,7 @@ import {
   updateOrderCommerceSelection,
   upsertOrderAddress,
 } from "@littlecolorbook/db";
-import { estimateInteriorPageCount, getNormalizedOrderQuantity, getOfferByCode } from "@littlecolorbook/shared";
+import { estimateInteriorPageCount, findOfferByCode, getNormalizedOrderQuantity } from "@littlecolorbook/shared";
 import { isLuluShippingConfigured, quoteLuluShippingOptions } from "../../../../../lib/lulu";
 import { z } from "zod";
 
@@ -77,7 +77,10 @@ export async function POST(request: NextRequest, context: { params: Promise<{ or
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
-  const selectedOffer = getOfferByCode(parsed.data.selectedOffer ?? existingOrder?.selectedOfferCode ?? "print-30");
+  const selectedOffer = findOfferByCode(parsed.data.selectedOffer ?? existingOrder?.selectedOfferCode ?? "print-30");
+  if (!selectedOffer) {
+    return NextResponse.json({ error: "Unknown offer code." }, { status: 400 });
+  }
   const quantity = getNormalizedOrderQuantity({
     format: selectedOffer.format,
     quantity: parsed.data.quantity ?? existingOrder?.quantity ?? 1,

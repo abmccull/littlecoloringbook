@@ -18,7 +18,7 @@ type AddOnsCheckoutPanelProps = {
   onCheckoutComplete?: () => void;
 };
 
-type AddOnSelection = {
+type _AddOnSelection = {
   /** Whether to upgrade from PDF-only to the spiral print + PDF combo */
   upgradeToSpiralBook: boolean;
   /** Extra printed copies beyond the base quantity, as a bundle code */
@@ -94,7 +94,7 @@ export function AddOnsCheckoutPanel({ orderId, selectedOffer, uploadedCount, onC
 
   const [upgradeSpiralBook, setUpgradeSpiralBook] = useState(false);
   const [printBundleCode, setPrintBundleCode] = useState<PrintBundleCode | null>(null);
-  const [giftCopyCount, setGiftCopyCount] = useState(0);
+  const [giftCopyCount] = useState(0);
   const [giftNames, setGiftNames] = useState<string[]>(["", "", ""]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);

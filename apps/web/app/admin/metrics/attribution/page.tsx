@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getUtmAttributionReport, type MetricsWindow } from "@littlecolorbook/db";
 import { AdminNav } from "../../../../components/admin/admin-nav";
+import { SkipTarget } from "../../../../components/skip-target";
 import { requireAdminSession } from "../../../../lib/auth";
 import { windowFromRange } from "../../../../lib/metrics";
 
@@ -45,6 +46,7 @@ export default async function AdminAttributionPage({
   return (
     <main>
       <AdminNav sessionEmail={session.email} />
+      <SkipTarget />
       <section style={{ padding: "24px", display: "grid", gap: "20px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
           <div>

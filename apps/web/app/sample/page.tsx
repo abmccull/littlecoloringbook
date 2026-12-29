@@ -1,6 +1,7 @@
 import { FaqAccordion } from "../../components/faq-accordion";
 import { MarketingFooter } from "../../components/marketing-footer";
 import { MarketingHeader } from "../../components/marketing-header";
+import { SkipTarget } from "../../components/skip-target";
 import { SampleStartForm } from "../../components/sample-start-form";
 import { BookMockupBlock, PhotoExampleGrid } from "../../components/proof-modules";
 import { Section } from "../../components/section";
@@ -45,6 +46,7 @@ export default async function SamplePage({
     <main>
       <TrackPageEvent eventName="sample_entry_viewed" />
       <MarketingHeader subtitle="free sample page" />
+      <SkipTarget />
 
       <section className="sample-frame sample-entry">
         <div className="sample-entry-copy">

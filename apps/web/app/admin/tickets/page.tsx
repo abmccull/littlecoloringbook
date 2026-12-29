@@ -23,7 +23,7 @@ export default async function AdminTicketsPage() {
   const inbox = await listAdminTicketInbox({ limit: 100 });
 
   return (
-    <main className="admin-main" style={{ padding: "24px" }}>
+    <main className="admin-main" id="main-content" style={{ padding: "24px" }} tabIndex={-1}>
       <h1>Support inbox</h1>
       <p className="muted">
         {inbox.length} open. Sorted by SLA — most-urgent first. Default first-response target is 24 hours.

@@ -143,7 +143,9 @@ export function SampleStartForm({ acquisition }: SampleStartFormProps) {
     <form className="upload-stack sample-start-form" noValidate onSubmit={handleSubmit}>
       <div className={`field-shell${emailError ? " field-shell-invalid" : ""}`}>
         <div className="field-head">
-          <span className="field-label">Email</span>
+          <label className="field-label" htmlFor="sample-email">
+            Email
+          </label>
           <span className="field-note">Private link goes here</span>
         </div>
         <input
@@ -202,7 +204,9 @@ export function SampleStartForm({ acquisition }: SampleStartFormProps) {
 
       <div className="sample-start-optional">
         <div className="field-shell">
-          <span className="field-label">Child first name for the cover (optional)</span>
+          <label className="field-label" htmlFor="sample-child-first-name">
+            Child first name for the cover (optional)
+          </label>
           <input
             className="input"
             id="sample-child-first-name"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "../../components/brand-logo";
 import { SignOutButton } from "../../components/auth/sign-out-button";
+import { SkipTarget } from "../../components/skip-target";
 import { requireCustomerSession } from "../../lib/auth";
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
@@ -26,6 +27,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           <SignOutButton className="topbar-link">Sign out</SignOutButton>
         </nav>
       </header>
+      <SkipTarget />
       <main className="account-main">
         <p className="muted account-greeting">Signed in as {session.email}</p>
         {children}

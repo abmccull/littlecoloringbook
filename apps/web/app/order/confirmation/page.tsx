@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createPortalAccessForOrder, getOrderPortalSummaryByOrderId } from "@littlecolorbook/db";
 import { getOfferByCode } from "@littlecolorbook/shared";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { ConsentForm } from "../../../components/account/consent-form";
 import { TrackBuyerJourneyStage } from "../../../components/track-buyer-journey-stage";
 import { TrackPageEvent } from "../../../components/track-page-event";
@@ -36,6 +37,7 @@ export default async function OrderConfirmationPage({
           Home
         </Link>
       </header>
+      <SkipTarget />
       <TrackPageEvent
         eventName="order_confirmation_viewed"
         eventProperties={{

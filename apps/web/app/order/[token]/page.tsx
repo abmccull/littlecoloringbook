@@ -6,6 +6,7 @@ import { getOfferByCode } from "@littlecolorbook/shared";
 import { getIntegrationStatus } from "@littlecolorbook/shared/env";
 import { objectExists } from "@littlecolorbook/shared/storage";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { PortalPageIssuesPanel } from "../../../components/portal-page-issues-panel";
 import { TrackPageEvent } from "../../../components/track-page-event";
 import { TrackedAnchor } from "../../../components/tracked-anchor";
@@ -137,20 +138,6 @@ function hasPayment(summary: PortalSummary) {
   return (
     hasEvent(summary, "checkout.session_completed") ||
     !["draft", "awaiting_payment"].includes(summary.order.status)
-  );
-}
-
-function hasPdfReady(summary: PortalSummary) {
-  return (
-    hasEvent(summary, "pdf.ready", "print.assets_ready") ||
-    [
-      "pdf_ready",
-      "awaiting_print_submission",
-      "submitted_to_lulu",
-      "in_production",
-      "shipped",
-      "delivered",
-    ].includes(summary.order.status)
   );
 }
 
@@ -498,6 +485,7 @@ export default async function OrderPortalPage({ params }: { params: Promise<{ to
           Home
         </Link>
       </header>
+      <SkipTarget />
       <TrackPageEvent
         eventName="order_portal_viewed"
         eventProperties={{

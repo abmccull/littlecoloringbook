@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getOrderPortalSummary } from "@littlecolorbook/db";
 import { getOfferByCode } from "@littlecolorbook/shared";
 import { BrandLogo } from "../../../../components/brand-logo";
+import { SkipTarget } from "../../../../components/skip-target";
 import { TrackPageEvent } from "../../../../components/track-page-event";
 import { TrackPurchase } from "../../../../components/track-purchase";
 import { OrderSetupForm } from "../../../../components/order-setup-form";
@@ -34,6 +35,7 @@ export default async function OrderSetupPage({ params }: SetupPageProps) {
             Home
           </Link>
         </header>
+        <SkipTarget />
         <section className="portal-card">
           <span className="pill pill-sky">Order in progress</span>
           <h1>Your book is already on its way.</h1>
@@ -67,6 +69,7 @@ export default async function OrderSetupPage({ params }: SetupPageProps) {
           My Order
         </Link>
       </header>
+      <SkipTarget />
       <TrackPageEvent
         eventName="order_setup_viewed"
         eventProperties={{

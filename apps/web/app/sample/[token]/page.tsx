@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getOrderPortalSummary } from "@littlecolorbook/db";
 import { BrandLogo } from "../../../components/brand-logo";
+import { SkipTarget } from "../../../components/skip-target";
 import { BookMockupBlock, ParentQuoteBlock } from "../../../components/proof-modules";
 import { OpenSamplePrintButton } from "../../../components/sample-print-controls";
 import { SampleOfferCheckoutButton } from "../../../components/sample-offer-checkout-button";
@@ -50,6 +51,7 @@ export default async function SampleReadyPage({ params }: SampleReadyPageProps) 
           Home
         </Link>
       </header>
+      <SkipTarget />
       <TrackPageEvent
         eventName="sample_ready_viewed"
         eventProperties={{

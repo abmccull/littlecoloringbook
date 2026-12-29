@@ -249,7 +249,7 @@ describe("produceCreative — carousel_image", () => {
   });
 
   it("default card 1 has hook + swipe prompt", async () => {
-    const result = await produceCreative(
+    await produceCreative(
       { ...validCarouselBrief, cardCount: 3 },
       { sourceImagePath: "/fake/photo.jpg", skipCompliance: true },
     );

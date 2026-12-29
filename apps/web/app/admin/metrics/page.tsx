@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDailyRevenueSeries, type MetricsWindow } from "@littlecolorbook/db";
 import { AdminNav } from "../../../components/admin/admin-nav";
+import { SkipTarget } from "../../../components/skip-target";
 import { MetricsLineChart } from "../../../components/admin/metrics-chart";
 import { MetricsLiveRefresh } from "../../../components/admin/metrics-live-refresh";
 import { requireAdminSession } from "../../../lib/auth";
@@ -99,6 +100,7 @@ export default async function AdminMetricsPage({
   return (
     <main>
       <AdminNav sessionEmail={session.email} />
+      <SkipTarget />
       <section style={{ padding: "24px", display: "grid", gap: "20px" }}>
         <div
           style={{

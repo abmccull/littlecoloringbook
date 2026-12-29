@@ -1,6 +1,7 @@
 import { getAdminOrderDetail, listAdminOrders } from "@littlecolorbook/db";
 import { AdminConsole } from "../../components/admin-console";
 import { AdminNav, AdminTiles } from "../../components/admin/admin-nav";
+import { SkipTarget } from "../../components/skip-target";
 import { requireAdminSession } from "../../lib/auth";
 import { computeDashboardMetrics } from "../../lib/metrics";
 
@@ -73,6 +74,7 @@ export default async function AdminPage({
   return (
     <main className="admin-page-shell">
       <AdminNav sessionEmail={session.email} />
+      <SkipTarget />
 
       <section className="admin-page-intro">
         <div className="section-copy">

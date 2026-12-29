@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandLogo } from "./brand-logo";
+import { SkipTarget } from "./skip-target";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -271,6 +272,7 @@ export function SampleProcessingClient({
           Home
         </Link>
       </header>
+      <SkipTarget />
 
       <section className="sample-frame processing-frame">
         <span className="pill pill-sun">Free page in progress</span>

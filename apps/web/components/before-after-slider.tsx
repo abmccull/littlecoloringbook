@@ -99,9 +99,9 @@ export function BeforeAfterSlider({
         ref={stageRef}
         style={{ "--compare-position": `${position}%` } as CSSProperties}
       >
-        <img alt="" className="before-after-image before-after-image-after" src={afterSrc} />
+        <img alt={afterLabel} className="before-after-image before-after-image-after" src={afterSrc} />
         <div className="before-after-overlay" aria-hidden="true">
-          <img alt="" className="before-after-image before-after-image-before" src={beforeSrc} />
+          <img alt={beforeLabel} className="before-after-image before-after-image-before" src={beforeSrc} />
         </div>
         <div
           aria-describedby={sliderHintId}
